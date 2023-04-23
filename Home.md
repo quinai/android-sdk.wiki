@@ -256,6 +256,7 @@ Quin.track(context, event = event) { action ->
 
 After adding library to your project and setting up initialization, we have declared a test function that sends a test event to Quin services, and returns a mock Action filled with below data.
 
+
 ```kotlin
 Action: {
     actionId:      "d3da1e3c5b1f8159",
@@ -307,7 +308,10 @@ Action: {
     }
 }
 ```
+
+
 You can use this action as a reference and use it to draw pop-ups etc. In order to send test event you can use Quin singleton's ```test(context: Context, event: Event, completion: ActionHandler)```function. Following lines shows how to do this.
+
 
 ```Kotlin
     val item = Item(
