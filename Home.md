@@ -47,7 +47,13 @@ After the initialization is done, you can start sending events.
 
 ## Sending Events
 
-There are 2 ways to send events to the Quin AI's backend service using this sdk.
+SDK allows us to send events and recieve actions in result. There are 2 ways to send events to the Quin AI's backend service which are using predefined send event functions and creating custom events and sending them manually. These sending functions take a completion parameter as type of ActionHandler which is simply:
+
+```kotlin
+typealias ActionHandler = (Action?) -> Unit
+```
+
+You can pass completions to those functions and use resulted actions in your code.
 
 ### Sending Predefined events
 
@@ -80,23 +86,34 @@ sendPurchaseCompletedEvent(context: Context, totalBasketSize: Float, completion:
 sendAddToCartServiceEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
 ```
 
+All predefined functions above are defined inside e-commerce interface to create an abstraction to users. You can simply send events from interface variable inside Quin singleton class. Following lines explain how to use them. 
+
+```kotlin
+Quin.eCommerce.sendFilterEvent(context) { action ->
+    println(action?.actionId ?: "action is null")
+}
+```
+
+### Sending Custom events
+
+In order to send custom events first you need to create event to be sent. We have declared some event functions that returns widely known e-commerce events. These events are listed below. 
 
 ```kotlin
 pageViewHomeEvent()
-pageViewListingEvent(label:String)
-addToCartListingEvent(item: Item, quantity: Int)
+pageViewListingEvent(label: String)
+addToCartListingEvent(item: Item?, quantity: Int)
 filterEvent()
-pageViewDetailEvent(item: Item)
-addToCartDetailEvent(item: Item, quantity: Int)
-addToFavouritesEvent(item: Item)
-productInfoEvent(item: Item)
-deliveryInfoEvent(item: Item)    
+pageViewDetailEvent(item: Item?)
+addToCartDetailEvent(item: Item?, quantity: Int)
+addToFavouritesEvent(item: Item?)
+productInfoEvent(item: Item?)
+deliveryInfoEvent(item: Item?)    
 commentsEvent()
-quantityDetailEvent(item: Item, quantity: Int)
-quantityCartEvent(item: Item, quantity: Int)
+quantityDetailEvent(item: Item?, quantity: Int)
+quantityCartEvent(item: Item?, quantity: Int)
 goToCartEvent()
 continueShoppingEvent()
-removeFromCartEvent(item: Item, quantity: Int)
+removeFromCartEvent(item: Item?, quantity: Int)
 emptyCartEvent()
 checkoutEvent()
 loginEvent()
@@ -105,20 +122,45 @@ deliveryFeeEvent()
 adressEvent()
 paymentTypeEvent()
 purchaseCompletedEvent(totalBasketSize: Int)
-addToCartServiceEvent()
+addToCartServiceEvent(item: Item?, quantity: Int)
 ```
 
-In order to use those functions simply call the functions of Event as examples shown below.
+All predefined functions above are defined inside e-commerce interface to create an abstraction to users. You can simply crewte events from interface variable inside Event singleton class. Following lines explain how to use them. 
 
 * Returns Event structure with filled with home pageview data.
-```swift
-Event.pageViewHomeEvent()
+```kotlin
+val event = Event.eCommerce.pageViewHomeEvent()
 ```
 
 * Takes item as Item struct and quantity as integer. Returns Event structure filled with add to cart, item, and quantity data.
 > Item can be nil.
-```swift
-Event.addToCartListingEvent(item: <Item>, quantity: 2)
+```kotlin
+val event = Event.eCommerce.addToCartListingEvent(item: <Item>, quantity: 2)
+```
+
+Also adding custom attributes to those events are possible by function ```withCustomAttribute(key: String, value: String)```. Following example shows how to use it.
+
+```kotlin
+val event = Event.eCommerce.pageViewHomeEvent().withCustomAttribute("color", "red")
+```
+
+After creating the event you can send them to the Quin services using ```track(context: Context, event: Event, completion: ActionHandler)```. Following line shows how to use it.
+
+```kotlin
+val event = Event.eCommerce.pageViewHomeEvent()
+Quin.track(context, event = event) { action ->
+    println(action?.toString() ?: "action is null")
+}
+```
+
+If those functions does not satisfy your use cases, you can create custom events and send them to Quin services again using track function. Following example demonstrates how to create custom events and send it. 
+
+```kotlin
+val item = Item("id", "name", "cat", 5.00, "usd")
+val event = Event(category = EventCategory.home.toString(), action = EventAction.click.toString(), label = "custom label", url = "ex-screen", item = item)
+Quin.track(context, event = event) { action ->
+    println(action?.toString() ?: "action is null")
+}
 ```
 
 ### Sending Predefined events
