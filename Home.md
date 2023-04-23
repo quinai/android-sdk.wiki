@@ -45,6 +45,89 @@ After the initialization is done, you can start sending events.
 
 ***
 
+## Structures
+
+### Item
+The item structure holds the information about the item such as name, category, price etc. Item class is sent inside event to give item information of that event. 
+
+```kotlin
+Item {
+ id: String,
+ name: String,
+ category: String,
+ price: Decimal,
+ currency: String,
+}
+```
+
+Here is an example of Item creation.
+
+```kotlin
+Item(id= "1250353863",
+ name= "wooden chair",
+ category= "Garden",
+ price= 39.99,
+ currency= "USD"
+```
+
+### Action
+Action is the structure that tracker or send functions returns. Action holds the properties such as category, promotion code, display etc.
+Resulted action which has the following structure can be used to show pop-ups on the screen.
+
+```kotlin
+Action {
+   actionId: String?
+   actionName: String?
+   actionType: String?
+   category: String?
+   promotionCode: String?
+   custom: Boolean?
+   avgPrice: Double?
+   display: Display?
+   html: String?
+}
+```
+
+### Display
+Display structure holds the actions display properties that is required to draw the pop-up.
+
+```kotlin
+Display {
+    paddle: Boolean?
+    position: String?
+    fields: Map<String,DisplayField>?
+    properties: Map<String,DisplayProperty>?
+}
+```
+
+### DisplayField
+DisplayField structure holds the field entity of an display object.
+
+```kotlin
+DisplayField {
+    name: String?
+    text: String?
+    color: String?
+    url: String?
+    position: String?
+}
+```
+
+### DisplayProperty
+DisplayProperty structure holds the property entity of an display object.
+
+```kotlin
+DisplayProperty {
+    propertyType: String?
+    label: String?
+    placeholder: String?
+    required: String?
+    options: Array<String>?
+}
+```
+
+***
+
 ## Sending Events
 
 SDK allows us to send events and recieve actions in result. There are 2 ways to send events to the Quin AI's backend service which are using predefined send event functions and creating custom events and sending them manually. These sending functions take a completion parameter as type of ActionHandler which is simply:
@@ -169,90 +252,11 @@ Quin.track(context, event = event) { action ->
 
 ***
 
-## Structures
+## Quick Start
 
-### Item
-The item structure holds the information about the item such as name, category, price etc.
+After adding library to your project and setting up initialization, we have declared a test function that sends a test event to Quin services, and returns a mock Action filled with below data.
 
-```swift
-Item {
- id: String,
- name: String,
- category: String,
- price: Decimal,
- currency: String,
- customAttributes: Dictionary<String, String>
-}
-```
-
-Here is an example of Item creation.
-
-```swift
-Item(id: "1250353863",
- name: "wooden chair",
- category: "Garden",
- price: 39.99,
- currency: "USD",
- customAttributes: ["tag", "yellow"])
-```
-
-### Action
-Action is the structure that tracker or send functions returns. Action holds the properties such as category, promotion code, display etc.
-Resulted action which has the following structure can be used to show pop-ups on the screen.
-
-```swift
-Action {
-   actionId: String
-   actionType: String
-   category: String
-   promotionCode: String
-   custom: Bool
-   display: Display
-   html : String
-}
-```
-
-### Display
-Display structure holds the actions display properties that is required to draw the pop-up.
-
-```swift
-Display {
-    paddle: Bool
-    position: String
-    fields: Dictionary<String,DisplayField>
-    properties: Dictionary<String,DisplayProperty>
-}
-```
-
-### DisplayField
-DisplayField structure holds the field entity of an display object.
-
-```swift
-DisplayField {
-    name: String
-    text: String
-    color: String
-    url: String
-    position: String
-}
-```
-
-### DisplayProperty
-DisplayProperty structure holds the property entity of an display object.
-
-```swift
-DisplayProperty {
-    propertyType: String
-    label: String
-    placeholder: String
-    required: String
-    options: Array<String>
-}
-```
-
-Here is an example of returned structure Action.
-
-```swift
+```kotlin
 Action: {
     actionId:      "d3da1e3c5b1f8159",
     actionType:    "upsell",
@@ -303,9 +307,29 @@ Action: {
     }
 }
 ```
+You can use this action as a reference and use it to draw pop-ups etc. In order to send test event you can use Quin singleton's ```test(context: Context, event: Event, completion: ActionHandler)```function. Following lines shows how to do this.
+
+```Kotlin
+    val item = Item(
+        id = "testId",
+        name = "testName",
+        category = "testCategory",
+        price = 93.8,
+        currency = "TRY"
+    )
+    val event = Event(
+        category = "cat",
+        action = "act",
+        label = "lab",
+        url = "ex-screen",
+        item = item)
+        .withCustomAttribute("color", "blue")
+    Quin.test(context, event = event) { action ->
+            // Use action variable here
+    }
+```
 
 ***
-
 
 ## Troubleshooting
 
