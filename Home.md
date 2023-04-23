@@ -157,78 +157,15 @@ If those functions does not satisfy your use cases, you can create custom events
 
 ```kotlin
 val item = Item("id", "name", "cat", 5.00, "usd")
-val event = Event(category = EventCategory.home.toString(), action = EventAction.click.toString(), label = "custom label", url = "ex-screen", item = item)
+val event = Event(category = EventCategory.home.toString(),
+                  action = EventAction.click.toString(), 
+                  label = "custom label", 
+                  url = "ex-screen", 
+                  item = item)
 Quin.track(context, event = event) { action ->
     println(action?.toString() ?: "action is null")
 }
 ```
-
-### Sending Predefined events
-
-Sending those events can be done by calling predefined functions. All of predefined function are shown in below.
-
-```kotlin
-sendPageViewHomeEvent(completion:@escaping ActionHandler)
-sendPageViewListingEvent(label:String, completion:@escaping ActionHandler)
-sendAddToCartListingEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-sendFilterEvent(completion:@escaping ActionHandler)
-sendPageViewDetailEvent(item:Item, completion:@escaping ActionHandler)
-sendAddToCartDetailEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-sendAddToFavouritesEvent(item:Item, completion:@escaping ActionHandler)
-sendProductInfoEvent(item:Item, completion:@escaping ActionHandler)
-sendCommentsEvent(completion:@escaping ActionHandler)
-sendQuantityDetailEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-sendQuantityCartEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-sendGoToCartEvent(completion:@escaping ActionHandler)
-sendContinueShoppingEvent(completion:@escaping ActionHandler)
-sendRemoveFromCartEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-sendEmptyCartEvent(completion:@escaping ActionHandler)
-sendCheckoutEvent(completion:@escaping ActionHandler)
-sendLoginEvent(completion:@escaping ActionHandler)
-sendDiscountCodeEvent(discountCode:String, completion:@escaping ActionHandler)
-sendDeliveryFeeEvent(completion:@escaping ActionHandler)
-sendAdressEvent(completion:@escaping ActionHandler)
-sendPaymentTypeEvent(completion:@escaping ActionHandler)
-sendPurchaseCompletedEvent(totalBasketSize:Int, completion:@escaping ActionHandler)
-sendAddToCartServiceEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
-```
-
-Above functions can be used from Quin.shared instance, as shown in below.
-
-* Sends event of pageview at homepage.
-```swift
-Quin.sharedInstance.sendPageViewHomeEvent()
-```
-
-* Sends event of adding to basket at listing page. Takes item as Item struct and quantity as integer.
-> Item can be nil.
-```swift
-Quin.sharedInstance.sendAddToCartListingEvent(item: <Item>, quantity: 2)
-```
-
-Above send funtions makes a callback as type ActionHandler which is (Action) -> void.
-
-### Custom events
-
-There is an event structure for the ones thoose want to create their own events. Custom events can be created as follows.
-> Item can be nil.
-
-```swift
-let event = Event(category: "\(EventCategory.detail)",
- action: "\(EventAction.click)",
- label: "\(EventLabel.productinfo)",
- url: "https://github.com",
- customAttributes: ["quantity":"2"],
- item: <Item>)
-```
-
-In order to send those events, track function can be used as shown in example below.
-
-```swift
-Quin.sharedInstance.track(event: event)
-```
-
-Above track funtion makes a callback as type ActionHandler which is (Action) -> void.
 
 ***
 
