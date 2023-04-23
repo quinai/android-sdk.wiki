@@ -1,53 +1,87 @@
-# Quin AI Android SDK
+# Quin Audience Engine Android SDK
 
 ![image (1)](https://user-images.githubusercontent.com/112876992/222405013-487c28f7-5bfc-4265-8f0c-1b8a890101f7.png)
 
 ***
 
-1. What is Quin AI ?
+1. What is Quin Quin Audience Engine ?
 
-Quin AI is a real-time digital customer analytics tool that helps e-commerce websites predict visitors' behavior after only 3-clicks, and engage them in real-time.
+Quin Audience Engine is a real-time digital customer analytics tool that helps e-commerce websites predict visitors' behavior after only 3-clicks, and engage them in real-time.
 
-2. What is Quin AI iOS SDK ?
+2. What is Quin Audience Engine Android SDK ?
 
-Quin AI iOS SDK is used to create and send events to the Quin AI backend. In result of tracked events, you will get actions.
+Quin Audience Engine Android SDK is used to create and send events to the Quin AI backend. In result of tracked events, you will get actions.
 
 ***
 
 ## SETUP
 
+Quin Engine Android SDK is distributed through [Maven Central(Sonatype)](https://central.sonatype.com/artifact/com.quinengine/android-sdk). In order to use it you need to add the following Gradle dependency to the build.gradle file.
 
+### Gradle 
 
-First import the library by following lines.
-
-```swift
-import "github.com/quinai/ios-sdk"
+```groovy
+implement 'com.quinengine:android-sdk:<version_number>'
 ```
 
-In order to initialize sdk first set configs with the following line.
+Then import the library by following lines.
 
-```swift
-Quin.sharedInstance.setConfig(apiKey: "api-key", domain: "domain")
+```kotlin
+import com.quinengine.*
+```
+
+To use the sdk, first you need to initialize it by setting configs and the user with the following lines.
+
+```kotlin
+Quin.setConfig(<testApiKey>, <testApiKey>, debug = false)
+Quin.setUser(context, <google_client_id>)
  ```
 
-Then set user with the following line.
+> Debug option is used to print logs to the console. 
 
-```swift
-Quin.sharedInstance.setUser(googleClientId: "client-id") 
-```
+> Context is your current context. We are taking contexts as parameters in order to prevent any leaks.
+
+After the initialization is done, you can start sending events.
 
 ***
 
 ## Sending Events
 
-In order to send events there are several defined functions. Creating custom events and sending them is also possible.
+There are 2 ways to send events to the Quin AI's backend service using this sdk.
 
-### Creating Predefined events
+### Sending Predefined events
 
-In Quin AI we have a set of predefined events that require minimum set of data for the backend.
-Following predefined functions are the functions that returns predefined events by Quin AI SDK.
+In Quin we have a set of predefined event sender functions that require minimum set of data for the backend such as widely known e-commerce events.
+Functions that send predefined events by Quin SDK are listed below.
 
-```swift
+```kotlin
+sendPageViewHomeEvent(context: Context, completion: ActionHandler)
+sendPageViewListingEvent(context: Context, label: String, completion: ActionHandler)
+sendAddToCartListingEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+sendFilterEvent(context: Context, completion: ActionHandler)
+sendPageViewDetailEvent(context: Context, item: Item?, completion: ActionHandler)
+sendAddToCartDetailEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+sendAddToFavouritesEvent(context: Context, item: Item?, completion: ActionHandler)
+sendProductInfoEvent(context: Context, item: Item?, completion: ActionHandler)
+sendCommentsEvent(context: Context, completion: ActionHandler)
+sendQuantityDetailEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+sendQuantityCartEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+sendGoToCartEvent(context: Context, completion: ActionHandler)
+sendContinueShoppingEvent(context: Context, completion: ActionHandler)
+sendRemoveFromCartEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+sendEmptyCartEvent(context: Context, completion: ActionHandler)
+sendCheckoutEvent(context: Context, completion: ActionHandler)
+sendLoginEvent(context: Context, completion: ActionHandler)
+sendDiscountCodeEvent(context: Context, discountCode: String, completion: ActionHandler)
+sendDeliveryFeeEvent(context: Context, completion: ActionHandler)
+sendAddressEvent(context: Context, completion: ActionHandler)
+sendPaymentTypeEvent(context: Context, completion: ActionHandler)
+sendPurchaseCompletedEvent(context: Context, totalBasketSize: Float, completion: ActionHandler)
+sendAddToCartServiceEvent(context: Context, item: Item?, quantity: Int, completion: ActionHandler)
+```
+
+
+```kotlin
 pageViewHomeEvent()
 pageViewListingEvent(label:String)
 addToCartListingEvent(item: Item, quantity: Int)
@@ -91,7 +125,7 @@ Event.addToCartListingEvent(item: <Item>, quantity: 2)
 
 Sending those events can be done by calling predefined functions. All of predefined function are shown in below.
 
-```swift
+```kotlin
 sendPageViewHomeEvent(completion:@escaping ActionHandler)
 sendPageViewListingEvent(label:String, completion:@escaping ActionHandler)
 sendAddToCartListingEvent(item:Item, quantity: Int, completion:@escaping ActionHandler)
