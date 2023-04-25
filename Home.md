@@ -55,7 +55,7 @@ Item {
  id: String,
  name: String,
  category: String,
- price: Decimal,
+ price: Float,
  currency: String,
 }
 ```
