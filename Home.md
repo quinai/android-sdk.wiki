@@ -216,9 +216,9 @@ val event = Event.eCommerce.pageViewHomeEvent()
 ```
 
 * Takes item as Item struct and quantity as integer. Returns Event structure filled with add to cart, item, and quantity data.
-> Item can be nil.
+> Item can be null.
 ```kotlin
-val event = Event.eCommerce.addToCartListingEvent(item: <Item>, quantity: 2)
+val event = Event.eCommerce.addToCartListingEvent(item= <Item>, quantity= 2)
 ```
 
 Also adding custom attributes to those events are possible by function ```withCustomAttribute(key: String, value: String)```. Following example shows how to use it.
